@@ -20,6 +20,9 @@ Instrucciones = (
 def mostrar_instrucciones():
     print(Instrucciones)
 
+import random
+from variables import TAMANO_TABLERO
+
 # rangos de letras y numeros donde se puede jugar
 letras_validas = [chr(ord("A") + indice) for indice in range(TAMANO_TABLERO)]
 numeros_validos = [str(numero) for numero in range(TAMANO_TABLERO)]
@@ -43,15 +46,10 @@ def disparo():
 
 # Definimos el disparo de la maquina
 def elegir_disparo_maquina(disparos_hechos):
-    disparos_realizados = set(disparos_hechos)
-
-    if len(disparos_realizados) >= TAMANO_TABLERO * TAMANO_TABLERO:
-        raise RuntimeError("No quedan casillas disponibles para disparar")
-
     fila = random.randint(0, TAMANO_TABLERO - 1)
     columna = random.randint(0, TAMANO_TABLERO - 1)
 
-    while (fila, columna) in disparos_realizados:
+    while (fila, columna) in disparos_hechos:  # comprobar disparos
         fila = random.randint(0, TAMANO_TABLERO - 1)
         columna = random.randint(0, TAMANO_TABLERO - 1)
 
