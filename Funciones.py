@@ -11,7 +11,7 @@ Instrucciones = (
     "hunda los tuyos.\n"
     f"El tablero consta de {TAMANO_TABLERO}x{TAMANO_TABLERO} casillas.\n"
     "Cada bando tiene 5 barcos de diferentes medidas:\n"
-    "1 barco de 4 casillas, 1 de 3 casillas, 1 de 2 casillas y 2 de 1 casilla.\n"
+    "1 barco de 4 casillas, 2 de 3 casillas, 3 de 2 casillas y 4 de 1 casilla.\n"
     "En cada turno se dispara una vez. Si fallas, aparecerá AGUA y cambia el turno.\n"
     "Si aciertas, aparecerá TOCADO y seguirás disparando. Cuando hundas un barco, "
     "aparecerá HUNDIDO.\n"
@@ -29,18 +29,18 @@ numeros_validos = [str(numero) for numero in range(TAMANO_TABLERO)]
                    
 # Definimos pedir las coordenadas para el disparo 
 def disparo():
-    fila = input("Elige una fila (A-J): ").strip().upper()
-    while fila not in letras_validas:
+    columna = input("Elige una columna (A-J): ").strip().upper()
+    while columna not in letras_validas:
         print("Eso no vale, escribe una letra de la A a la J")
-        fila = input("Elige una fila (A-J): ").strip().upper()
+        columna = input("Elige una columna (A-J): ").strip().upper()
 
-    columna = input("Elige una columna (0-9): ").strip()
-    while columna not in numeros_validos:
+    fila = input("Elige una fila (1-10): ").strip()
+    while fila not in numeros_validos:
         print("Eso no vale, escribe un numero del 0 al 9")
-        columna = input("Elige una columna (0-9): ").strip()
+        fila = input("Elige una fila (1-10): ").strip()
 
-    fila_numero = letras_validas.index(fila)
-    columna_numero = int(columna)
+    columna_numero = letras_validas.index(columna)
+    fila_numero = int(fila) - 1
 
     return fila_numero, columna_numero
 
