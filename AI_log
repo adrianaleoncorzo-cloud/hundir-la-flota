@@ -22,10 +22,13 @@ Niveles: **0** sin IA · **1** consulta puntual, el código es nuestro ·
 | `funciones.py` | Robert | 1 | 4 | en parte |
 | `main.py` | Robert y Adriana | 2| 7 + 5| no|
 | `README.md` | Adriana| 2| 1| en parte|
-| `INTERFAZ.py` | Adriana | 3 | 1 | no |
-| 
+| `Interfaz.py` | Adriana | 3 | 1 | no |
+| `PRESENTACIÓN.pptx` | Adriana| 3| 1| si|
 
 ## Registro de prompts
+
+### `PRESENTACION.pptx`. Prompt 1 
+
 
 ### Módulo `README.md` · Prompt 1 — Organización de la documentación
 
