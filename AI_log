@@ -1,0 +1,226 @@
+# AI_LOG · Team Challenge Hundir la flota
+
+Este registro no cuenta para la nota. Sirve para ver dónde vais solos y dónde
+os apoyáis. Si no habéis usado IA en una parte, dejad el nivel en 0.
+
+**Grupo:** Adrian, Robert y Adriana
+
+**Herramientas usadas:** ChatGPT, Gemini, Copilot y otras herramientas de apoyo.
+
+> El repositorio es público: no pongáis datos personales ni contraseñas en los
+> prompts que copiéis aquí.
+
+## Resumen por módulo
+
+Niveles: **0** sin IA · **1** consulta puntual, el código es nuestro ·
+**2** la IA escribe partes y las adaptamos · **3** casi todo lo escribe la IA.
+
+| Módulo | Quién lo ha llevado | Nivel de IA (0-3) | Nº de prompts | ¿Lo podríais repetir sin IA? (sí / en parte / no) |
+|---|---|---|---|---|
+| `variables.py` / Adriana | | 1.5 | 2 | en parte |
+| `clases.py` | Adrián | 1.5 | 7 | en parte |
+| `funciones.py` | Robert | 1 | 4 | en parte |
+| `main.py` | Robert y Adriana | 2| 7 + 5| no|
+| `README.md` | Adriana| 2| 1| en parte|
+| `INTERFAZ.py` | Adriana | 3 | 1 | no |
+| 
+
+## Registro de prompts
+
+### Módulo `README.md` · Prompt 1 — Organización de la documentación
+
+- **Objetivo:** mejorar la organización y claridad de la documentación del proyecto.
+- **Prompt:** «Acorta, pule y ordena la información de mi proyecto Hundir la Flota para que sea más clara y fácil de entender.Cconserva las explicaciones importantes de cada módulo».
+- **Respuesta relevante:** se reorganizó la información por módulos, utilizando títulos, apartados y explicaciones más breves.
+- **Cambios:** se redujeron las explicaciones repetidas y se simplificaron algunas frases.
+- **Comprobación:** se revisó que todos los módulos y sus funciones principales siguieran apareciendo.
+- **Decisión propia:** mantener las explicaciones técnicas importantes, pero utilizando un lenguaje más sencillo.
+
+### Módulo `README.md` · Prompt 2 — Comprensión del código
+
+- **Objetivo:** entender cómo se relacionan los diferentes archivos del proyecto.
+- **Prompt:** «Estoy aprendiendo Python y tengo dudas sobre cómo se relacionan los módulos `variables.py`, `Funciones.py` y `clases.py`. ¿Puedes explicarme brevemente qué función tiene cada uno y cómo trabajan juntos en el juego?»
+- **Respuesta relevante:** se explicó que `variables.py` almacena los datos, `Funciones.py` contiene acciones reutilizables y `clases.py` define la estructura y el funcionamiento de los tableros.
+- **Cambios:** se incorporó una explicación de la relación entre los tres módulos.
+- **Comprobación:** se compararon las explicaciones con los archivos reales del proyecto.
+- **Decisión propia:** organizar el README por módulos para facilitar su lectura y comprensión.
+
+### Módulo `INTERFAZ.py` · Prompt 1 — Creación de la interfaz
+
+- **Objetivo:** crear la interfaz gráfica del juego mediante Tkinter.
+- **Prompt:** «¿Cómo puedo crear una interfaz gráfica con Tkinter para mi juego Hundir la Flota que muestre los tableros del jugador y la máquina, permita realizar disparos haciendo clic en las casillas, actualice los resultados y controle los turnos hasta finalizar la partida? Utiliza las clases, funciones y variables que ya tengo creadas en los demás módulos».
+- **Respuesta relevante:** no incluida en la información proporcionada.
+- **Cambios:** no se realizaron cambios, se creó esa rama directamente
+- **Comprobación:** se comprobó que funcionase
+- **Decisión propia:** reutilizar las clases, funciones y variables existentes en los demás módulos.
+
+### Módulo `variables.py` · Prompt 1 — Definición de variables globales
+
+- **Objetivo:** resolver dudas sobre cómo definir las variables globales necesarias para el funcionamiento del juego.
+- **Prompt:** «Estoy creando un juego de Hundir la Flota en Python. ¿Qué variables globales necesito definir para establecer el tamaño del tablero, representar los barcos, el agua y los disparos, y mostrar los mensajes durante la partida?»
+- **Respuesta relevante:** la IA orientó a definir un tamaño único para el tablero, un diccionario para los barcos y sus tamaños, constantes para los estados de las casillas y variables para los mensajes principales.
+- **Cambios:** en el proyecto se definieron `TAMANO_TABLERO`, `barcos`, los símbolos `AGUA`, `AGUA_DISPARADA`, `BARCO` y `BARCO_TOCADO`, y las variables de mensajes.
+- **Comprobación:** se revisó que las constantes estuvieran disponibles para los módulos que participan en la partida y que coincidieran con los símbolos utilizados por la clase `Tablero`.
+- **Decisión propia:** se conservaron estos datos en `variables.py` como configuración global compartida por el juego.
+
+### Módulo `variables.py` · Prompt 2 — Organización de los barcos
+
+- **Objetivo:** comprender cómo utilizar un diccionario para almacenar los barcos y sus respectivos tamaños.
+- **Prompt:** «Tengo dudas sobre cómo organizar los barcos de mi juego y guardar sus tamaños. ¿Cómo puedo utilizar un diccionario en Python para identificar cada barco y asociarle su correspondiente número de casillas?»
+- **Respuesta relevante:** la IA explicó que un diccionario permite relacionar el nombre único de cada barco con su eslora. Así puede consultarse cuántas casillas ocupa cada barco mediante su clave.
+- **Cambios:** se creó el diccionario `barcos`, con claves únicas como `barco_1_0`, `barco_2_0` y `barco_4_0`, y valores que indican las casillas que ocupa cada uno.
+- **Comprobación:** se comprobó que la distribución fuera de 4 barcos de tamaño 1, 3 barcos de tamaño 2, 2 barcos de tamaño 3 y 1 barco de tamaño 4.
+- **Decisión propia:** se mantuvieron nombres identificativos y tamaños separados dentro del mismo diccionario para facilitar la colocación y comprobación de barcos.
+
+### Módulo `clases.py` · Prompt 1 — Límites del tablero
+
+- **Objetivo:** comprobar que los barcos no se salen de los límites al colocarlos.
+- **Prompt:** «Estoy haciendo en python (Numpy) un juego de hundir la flota. Quiero saber cómo podría comprobar que el barco no se sale del tablero al colocarlo. Explícamelo en pseudocódigo, no quiero que me lo des hecho, solo que me orientes.»
+- **Respuesta relevante:** la IA explicó que había que calcular la posición final según la orientación. En horizontal se debía comprobar que `columna + eslora <= tamaño_tablero`; en vertical, `fila + eslora <= tamaño_tablero`. También recomendó generar una lista de posiciones y comprobar que todas estuvieran dentro antes de modificar la matriz.
+- **Cambios:** incorporamos comprobaciones de límites basadas en la fila, la columna y la eslora.
+- **Comprobación:** probamos colocaciones válidas e intentos que intentaban superar las filas o columnas del tablero.
+- **Decisión propia:** decidimos generar las posiciones según la orientación y validar todas antes de modificar `tablero`.
+
+### Módulo `clases.py` · Prompt 2 — Comprobar si un barco está hundido
+
+- **Objetivo:** saber si todas las posiciones de un barco han recibido un impacto.
+- **Prompt:** «En mi método colocar barco he creado una lista de posiciones para que inserte los barcos en el tablero. Ahora estoy creando el método de comprobar si un barco está hundido. Entiendo que puedo comprobar si el disparo ha acertado viendo si hay un 1 en el array tablero, pero ¿cómo podría ver si todas las posiciones del barco ya han sido tocadas?»
+- **Respuesta relevante:** la IA explicó que había que recorrer las posiciones guardadas de cada barco y consultar la matriz `disparos`. Una posición sin impacto era suficiente para que el barco siguiera a flote. También recomendó diferenciar la matriz de barcos de la matriz de disparos.
+- **Cambios:** consultamos `self.disparos` y no `self.tablero` al comprobar los impactos.
+- **Comprobación:** probamos barcos con uno, varios y todos sus impactos registrados.
+- **Decisión propia:** usamos `False` dentro de la comprobación si aparece una posición sin tocar.
+
+### Módulo `clases.py` · Prompt 3 — Separar la comprobación del hundimiento
+
+- **Objetivo:** decidir dónde debía comprobarse que un barco estaba hundido.
+- **Prompt:** «Estoy intentando implementar la comprobación de si un barco ya se ha hundido. ¿Debería hacerlo dentro del método recibir_disparo o es mejor crear otro y luego llamarlo? Si es así, ¿qué estructura debería usar?»
+- **Respuesta relevante:** la IA recomendó crear `comprobar_hundimiento()` como método independiente y llamarlo desde `recibir_disparo()` después de registrar un impacto.
+- **Cambios:** separamos el registro del disparo de la revisión de barcos hundidos.
+- **Comprobación:** revisamos que un impacto válido llamara a la comprobación y que el resultado no alterara el disparo.
+- **Decisión propia:** mantenemos una responsabilidad distinta en cada método para hacer la clase más clara.
+
+### Módulo `clases.py` · Prompt 4 — Comprobar el final de partida
+
+- **Objetivo:** determinar cuándo se ha terminado la partida.
+- **Prompt:** «¿Cómo compruebo si todos los barcos están hundidos para acabar la partida?»
+- **Respuesta relevante:** la IA propuso recorrer `posiciones_barcos`, comprobar si todas las casillas estaban impactadas y devolver `True` solo cuando no quedara ninguna posición sin tocar.
+- **Cambios:** creamos `comprobar_fin_partida()` y usamos su resultado para terminar la partida.
+- **Comprobación:** comprobamos estados con barcos flotantes y con todas las posiciones impactadas.
+- **Decisión propia:** usamos `False` mientras quede cualquier posición sin tocar y `True` cuando todos los barcos estén hundidos.
+
+### Módulo `clases.py` · Prompt 5 — Revisar las validaciones
+
+- **Objetivo:** revisar la clase `Tablero` y detectar comprobaciones que faltaban.
+- **Prompt:** «Este es mi código de la clase Tablero. Ya he metido todas las comprobaciones que se me ocurren. Dime todas las que se podrían hacer en orden de más prioridad a menos.»
+- **Respuesta relevante:** la IA organizó las validaciones por prioridad: coordenadas enteras y dentro de límites; barcos existentes y colocados una sola vez; orientación válida y sin salida del tablero; ausencia de solapamientos; disparos repetidos; y comprobación del estado de la partida.
+- **Cambios:** revisamos las validaciones de colocación, disparos y coordenadas.
+- **Comprobación:** probamos entradas válidas, fuera del tablero, solapamientos y disparos repetidos.
+- **Decisión propia:** mantenemos las validaciones necesarias y devolvemos `False` cuando una operación no puede realizarse.
+
+### Módulo `clases.py` · Prompt 6 — Añadir docstrings y organizar el código
+
+- **Objetivo:** mejorar la legibilidad sin cambiar el funcionamiento.
+- **Prompt:** «Añade comentarios a mi código para explicar qué hace cada parte. Además, ordénalo para que quede limpio y visualmente bonito. No quiero que cambies nada de cómo funciona.»
+- **Respuesta relevante:** la IA sugirió documentar los métodos con docstrings que explicaran finalidad, parámetros y valores devueltos. También recomendó limitar los cambios a la documentación y la presentación.
+- **Cambios:** añadimos docstrings a los métodos principales y agrupamos el código de forma coherente.
+- **Comprobación:** revisamos que los métodos conservaran sus valores y resultados originales.
+- **Decisión propia:** no alteramos deliberadamente la lógica: solo añadimos documentación y organización visual.
+
+### Módulo `clases.py` · Prompt 7 — Recopilar prompts y respuestas
+
+- **Objetivo:** recopilar el uso principal de IA durante el desarrollo de la clase.
+- **Prompt:** «Recopila los prompts principales que te he hecho durante el desarrollo de la clase Tablero y sus respectivas respuestas. Organízalos por objetivos y conserva los fragmentos de código relevantes.»
+- **Respuesta relevante:** la IA organizó los prompts por objetivos y resumió las orientaciones recibidas y las decisiones de diseño.
+- **Cambios:** documentamos los prompts principales en el registro `AI_log`.
+- **Comprobación:** comprobamos que se habían incluido límites, hundimientos, final de partida, validaciones y documentación.
+- **Decisión propia:** seleccionamos las consultas que influyeron en el diseño o la implementación de `clases.py`.
+
+### Módulo `Funciones.py` · Prompt 1 — Pedir y validar coordenadas
+
+- **Objetivo:** convertir las coordenadas introducidas por el jugador en índices utilizables por el tablero.
+- **Prompt:** «Estamos haciendo un trabajo en equipo con mis compañeros de clase y es crear el juego de hundir la flota. Mi primera duda es: ¿Cómo puedo hacer que las coordenadas que recibo puedan recogerse en un tablero que tiene un tamaño de 10? Las columnas son de la A-J y las filas del 1 al 10.»
+- **Respuesta relevante:** Gemini propuso validar la letra de la fila (A–J) y el número de la columna (0–9) con listas de valores permitidos, normalizar la letra con `.upper()` y convertir ambas entradas en índices numéricos. La respuesta interpretó las letras como filas y los números como columnas, no como se describía en el prompt.
+- **Cambios:** `disparo()` aplica esa interpretación: valida filas A–J y columnas 0–9, y devuelve los índices de fila y columna.
+- **Comprobación:** el código genera las opciones válidas a partir de `TAMANO_TABLERO`, valida ambas entradas y devuelve una tupla de enteros.
+- **Decisión propia:** se usan los índices de las listas para convertir las letras y `int()` para convertir la columna una vez validada.
+
+### Módulo `Funciones.py` · Prompt 2 — Elegir un disparo de la máquina
+
+- **Objetivo:** generar y guardar una coordenada aleatoria para el disparo de la máquina sin repetir una ya realizada.
+- **Prompt:** «Estoy un poco perdido en la función de que la máquina le toca disparar, entiendo que tiene que coger las mismas coordenadas y que se guarde, pero ¿cómo lo hago en código?»
+- **Respuesta relevante:** Gemini explicó que se generan índices aleatorios para fila y columna, se repiten mientras la tupla ya esté en los disparos realizados y, al encontrar una casilla nueva, se guarda y se devuelve.
+- **Cambios:** `elegir_disparo_maquina()` genera coordenadas con `TAMANO_TABLERO`, evita las ya registradas y añade el nuevo disparo a la lista.
+- **Comprobación:** el código convierte los disparos anteriores en un conjunto para comprobar pertenencia y contempla el caso en que ya no queden casillas disponibles.
+- **Decisión propia:** se mantiene la lista recibida para guardar el nuevo disparo y se usa un conjunto local para consultar los disparos previos.
+
+### Módulo `Funciones.py` · Prompt 3 — Revisar las funciones existentes
+
+- **Objetivo:** revisar el trabajo realizado y recibir sugerencias sobre funciones que podrían faltar, sin que Gemini escribiera esas funciones.
+- **Prompt:** «Me gustaría que me ayudes porque no tengo la parte completa del trabajo y necesito revisión de lo que he hecho hasta ahora y si falta alguna función sólo sugiere, sin dármela.»
+- **Respuesta relevante:** Gemini señaló como aspectos a revisar que las coordenadas se validaran según el tamaño del tablero, que la colección de disparos coincidiera con el método usado para añadir elementos y que se mantuvieran coherentes las importaciones, el tamaño y el orden (fila, columna). La respuesta nombró `pedir_coordenadas()` y un parámetro `dimensiones`, que no coinciden con la función `disparo()` ni con la firma actual de `elegir_disparo_maquina(disparos_hechos)`.
+- **Cambios:** no se generó una función nueva en esta consulta. El código existente usa `disparo()` y obtiene las dimensiones de `TAMANO_TABLERO`.
+- **Comprobación:** contrastamos las sugerencias con los nombres, parámetros y operaciones que aparecen en `Funciones.py`.
+- **Decisión propia:** conservamos la revisión como orientación; la respuesta no determinó que faltara una función concreta.
+
+### Módulo `main.py` · Prompt 1 — Mostrar los tableros durante la partida
+
+- **Objetivo:** mostrar el tablero del jugador con sus barcos visibles y el tablero de la máquina ocultando sus barcos dentro del bucle de juego.
+- **Prompt:** «Después importar el tablero, las variables y la funciones. Guardo los disparos en un lista (= [ ]). lo primero que quiero hacer es mostrar los tableros in que se vena los barcos de la maquina pero si los mios usando while:»
+- **Respuesta relevante:** Gemini sugirió mostrar el tablero del jugador con `mostrar(ocultar_barcos=False)` y el de la máquina con `mostrar(ocultar_barcos=True)` dentro de un `while True`.
+- **Cambios:** la respuesta ofreció un fragmento orientativo para mostrar los tableros; la conversación no indica si se incorporó al programa.
+- **Comprobación:** no se describen pruebas realizadas para este fragmento.
+- **Decisión propia:** se debe conservar la información de los barcos propios y ocultar la de la máquina al mostrar su tablero.
+
+### Módulo `main.py` · Prompt 2 — Registrar y resolver el turno de la máquina
+
+- **Objetivo:** aclarar dónde se registran las coordenadas que dispara la máquina y dónde se guarda el resultado del disparo.
+- **Prompt:** «Necesito ayuda con los disparos de la máquina porque no se guardan donde debe.»
+- **Respuesta relevante:** Gemini distinguió la lista `disparos_maquina`, que guarda las coordenadas ya probadas para evitar repeticiones, del tablero del jugador, que registra el resultado mediante `recibir_disparo(fila_m, col_m)`. También propuso comprobar el fin de partida después de cada turno y mostrar `MENSAJE_DERROTA` o `MENSAJE_VICTORIA` según corresponda.
+- **Cambios:** la respuesta sugirió llamar a `elegir_disparo_maquina(disparos_maquina)`, pasar las coordenadas a `tablero_jugador.recibir_disparo()` y comprobar el fin de partida. La conversación no confirma qué partes se incorporaron.
+- **Comprobación:** no se describen pruebas realizadas. En la copia revisada del proyecto no aparece un archivo `main.py`, así que no se pudo contrastar el flujo con su implementación.
+- **Decisión propia:** mantener separados el historial de coordenadas de la máquina y el estado del tablero, y comprobar la victoria o derrota fuera de la lógica que elige el disparo.
+
+### Módulo `main.py` · Prompt 3 — Inicialización de tableros
+
+- **Objetivo:** entender por qué se crean dos tableros independientes.
+- **Prompt:** «¿Por qué necesito crear dos objetos de la clase Tablero, uno para el jugador y otro para la máquina?»
+- **Respuesta relevante:** se explicó que cada jugador necesita su propio tablero para guardar la posición de sus barcos y los disparos recibidos.
+- **Cambios:** ninguno; se mantuvo la estructura original.
+- **Comprobación:** se comprobó que cada tablero funciona de manera independiente.
+- **Decisión propia:** mantener dos objetos separados.
+
+### Módulo `main.py` · Prompt 4 — Bucle de partida
+
+- **Objetivo:** comprender cómo se mantiene activa la partida.
+- **Prompt:** «¿Cómo funciona el while not partida_terminada y por qué se utiliza para mantener la partida activa?»
+- **Respuesta relevante:** el bucle repite los turnos hasta que la variable `partida_terminada` cambia a `True`.
+- **Cambios:** ninguno.
+- **Comprobación:** se revisó que la partida termina cuando se cumple la condición de victoria o derrota.
+- **Decisión propia:** utilizar una variable booleana para controlar el final.
+
+### Módulo `main.py` · Prompt 5 — Turnos y disparos
+
+- **Objetivo:** entender cómo funcionan los turnos después de disparar.
+- **Prompt:** «¿Cómo consigo que el jugador pueda volver a disparar cuando toca un barco y pierda el turno cuando dispara al agua?»
+- **Respuesta relevante:** se explicó que el resultado del disparo permite distinguir entre agua y barco tocado.
+- **Cambios:** se mantuvo la condición `if resultado == "agua"` para finalizar el turno.
+- **Comprobación:** se probaron los distintos resultados de los disparos.
+- **Decisión propia:** permitir disparos adicionales cuando se toca un barco.
+
+### Módulo `main.py` · Prompt 6 — Validación de entrada
+
+- **Objetivo:** evitar respuestas incorrectas al elegir el tipo de partida.
+- **Prompt:** «¿Para qué sirve el bucle que comprueba si el usuario ha escrito s, sí, n o no?»
+- **Respuesta relevante:** se explicó que permite repetir la pregunta hasta recibir una respuesta válida.
+- **Cambios:** ninguno.
+- **Comprobación:** se revisó el comportamiento con respuestas válidas e inválidas.
+- **Decisión propia:** aceptar diferentes formas de responder afirmativa o negativamente.
+
+### Módulo `main.py` · Prompt 7 — Ejecución del programa
+
+- **Objetivo:** comprender cómo se inicia el programa principal.
+- **Prompt:** «¿Qué significa `if __name__ == "__main__"` y por qué se utiliza al final del archivo?»
+- **Respuesta relevante:** se explicó que permite ejecutar la función principal únicamente cuando el archivo se ejecuta directamente.
+- **Cambios:** ninguno.
+- **Comprobación:** se comprobó que el programa inicia correctamente desde el archivo principal.
+- **Decisión propia:** mantener esta condición para organizar la ejecución del proyecto.
