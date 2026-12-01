@@ -1,78 +1,145 @@
-# hundir-la-flota
-desarrollo hundir la flota game
-Configuración del juego
-En el archivo variables.py se han creado las variables que se utilizan en el juego.
+# Hundir la flota
 
-TAMANO_TABLERO = 10 indica que el tablero tendrá 10 filas y 10 columnas.
+Este proyecto desarrolla el juego Hundir la flota. Se ha organizado en tres
+módulos principales para separar los datos, las funciones y la representación
+del tablero.
 
-barcos es un diccionario que contiene los barcos disponibles y su tamaño:
+## 1. `variables.py`
 
-Cuatro barcos de longitud 1.
-Tres barcos de longitud 2.
-Dos barcos de longitud 3.
-Un barco de longitud 4.
-La clave identifica cada barco y el valor indica cuántas casillas ocupa.
+Este módulo guarda la configuración global del juego.
 
-Se han definido símbolos para representar el estado de las casillas:
+### Tamaño del tablero
 
-AGUA = "A": casilla vacía.
-AGUA_DISPARADA = "O": casilla vacía a la que ya se ha disparado.
-BARCO = "B": casilla ocupada por un barco.
-BARCO_TOCADO = "X": parte de un barco que ha recibido un disparo.
-También se han creado mensajes para informar al jugador:
+`TAMANO_TABLERO = 10` crea un tablero de 10 filas por 10 columnas.
+Las variables permiten reutilizar este dato sin repetir el número 10.
 
-Cuando se dispara al agua.
-Cuando se toca un barco.
-Cuando se gana o se pierde la partida.
+### Barcos
 
-## Clase Tablero
+El diccionario `barcos` relaciona el nombre de cada barco con su longitud:
 
-En el archivo `clases.py` se ha creado la clase `Tablero`. Esta clase representa el tablero de cada jugador y reúne todos los datos y acciones relacionados con su partida.
+- 4 barcos de 1 casilla;
+- 3 barcos de 2 casillas;
+- 2 barcos de 3 casillas;
+- 1 barco de 4 casillas.
 
-Al crear un tablero, se guardan el identificador del jugador, el tamaño del tablero y los barcos disponibles. También se crean dos matrices con NumPy:
+En total participan 10 barcos.
 
-- `tablero`: contiene la posición de los barcos.
-- `disparos`: guarda los disparos realizados contra ese tablero.
+### Estados de las casillas
 
-En estas matrices se usa `0` para indicar que una casilla está vacía o que todavía no se ha disparado, y otros números para representar barcos, agua disparada o barcos tocados.
+- `AGUA = "A"`: agua sin disparar.
+- `AGUA_DISPARADA = "O"`: agua ya alcanzada.
+- `BARCO = "B"`: barco visible.
+- `BARCO_TOCADO = "X"`: barco alcanzado.
 
-La clase incluye las siguientes funciones:
+También existen variables para los mensajes de tocado, agua, victoria y derrota.
+Usar nombres claros hace que el código sea más fácil de entender y modificar.
 
-- `colocar_barco`: intenta colocar un barco en una posición y con una orientación concretas. Comprueba que el barco exista, que no haya sido colocado antes y que todas sus casillas estén dentro del tablero y libres.
-- `colocar_barcos_aleatorios`: coloca automáticamente todos los barcos en posiciones aleatorias.
-- `recibir_disparo`: recibe las coordenadas de un disparo y determina si han acertado en el agua o en un barco.
-- `comprobar_hundimiento`: revisa si todas las partes de un barco han sido tocadas y lo marca como hundido.
-- `comprobar_fin_partida`: comprueba si se han hundido todos los barcos.
-- `mostrar`: dibuja el tablero en la consola. También puede ocultar los barcos para que un jugador no vea los del rival.
+## 2. `Funciones.py`
 
-## Funciones auxiliares
+Este módulo agrupa acciones que se pueden reutilizar.
 
-En el archivo `funciones.py` se han creado funciones que ayudan al jugador a interactuar con el juego.
+### Mostrar las instrucciones
 
-- `mostrar_instrucciones`: muestra por pantalla las reglas principales del juego.
-- `disparo`: pide al jugador una fila y una columna para realizar un disparo. Primero pide una letra de la `A` a la `J` y después un número del `0` al `9`. Si se introduce un valor incorrecto, vuelve a pedirlo hasta que sea válido. Después convierte la letra en un número y devuelve las coordenadas.
-- `elegir_disparo_maquina`: elige aleatoriamente una fila y una columna para que dispare la máquina. Comprueba los disparos realizados anteriormente y evita repetir una posición.
+`Instrucciones` guarda el texto de ayuda y `mostrar_instrucciones()` lo muestra
+por pantalla con `print()`.
 
-Las coordenadas válidas se guardan en `letras_validas` y `numeros_validos`. La función `elegir_disparo_maquina` utiliza `random` para elegir posiciones aleatorias dentro del tamaño del tablero.
+### Pedir coordenadas
 
-## Interfaz gráfica
+`letras_validas` contiene las letras y `numeros_validos` contiene las columnas
+disponibles. Ambas listas dependen de `TAMANO_TABLERO`.
 
-En el archivo `interfaz.py` se ha creado la interfaz gráfica del juego con Tkinter. Esta configuración se ha realizado con ayuda de la IA para que la interfaz sea más sencilla y visual, especialmente durante el aprendizaje de cómo crear una aplicación con ventanas y botones.
+La función `disparo()` pide una fila y una columna, valida las respuestas y
+repite la pregunta mientras sean incorrectas.
 
-Al abrir la interfaz se crean dos tableros:
+```python
+fila = input("Elige una fila (A-J): ").strip().upper()
+columna = input("Elige una columna (0-9): ").strip()
+```
 
-- El tablero del jugador, donde se pueden ver sus barcos.
-- El tablero enemigo, donde se eligen las casillas a las que se dispara.
+Después, convierte la letra en un índice y el texto de la columna en entero:
 
-La interfaz muestra letras de la `A` a la `J` en las columnas y números del `1` al `10` en las filas.
+```python
+fila_numero = letras_validas.index(fila)
+columna_numero = int(columna)
+return fila_numero, columna_numero
+```
 
-Los colores y símbolos permiten reconocer cada situación:
+`strip()` elimina espacios sobrantes y `upper()` convierte letras minúsculas
+en mayúsculas.
 
-- `B`: barco propio.
-- Espacio en blanco: casilla sin barco o sin descubrir.
-- `O`: disparo que ha sido agua.
-- `X`: disparo que ha acertado en un barco.
+### Disparo aleatorio de la máquina
 
-Cada casilla del tablero enemigo es un botón. Al pulsarla, se llama a la función `disparar`, que registra el disparo y actualiza el tablero. Cuando el jugador acierta puede volver a disparar; si falla, comienza el turno de la máquina.
+`elegir_disparo_maquina(disparos_hechos)` usa `random.randint()` para elegir una
+fila y una columna dentro del tablero.
 
-La máquina elige disparos aleatorios con la función `elegir_disparo_maquina` y después vuelve a disparar si acierta. Si hunde todos los barcos del jugador o el jugador hunde todos los barcos de la máquina, la partida termina y se desactivan los botones para impedir nuevos disparos.
+La función convierte los disparos anteriores en un conjunto y evita repetir una
+posición. Cuando encuentra una casilla nueva, la añade a la lista y la devuelve
+como `(fila, columna)`.
+
+Si ya están ocupadas todas las casillas, avisa mediante un `RuntimeError`.
+
+## 3. `clases.py`
+
+Este módulo define la clase `Tablero`, que representa el tablero de un jugador.
+Una clase agrupa datos y acciones relacionadas.
+
+### Constructor
+
+El método `__init__()` se ejecuta al crear un objeto. Inicializa el jugador,
+las dimensiones, los barcos y las posiciones utilizadas:
+
+```python
+tablero_jugador = Tablero("Jugador", TAMANO_TABLERO, barcos)
+tablero_maquina = Tablero("Maquina", TAMANO_TABLERO, barcos)
+```
+
+`self` permite que cada objeto conserve sus propios datos.
+
+### Matrices del tablero
+
+La clase utiliza matrices de `numpy`:
+
+- `tablero`: coloca los barcos, usando `0` para agua y `1` para barco.
+- `disparos`: registra los impactos, usando `0`, `1` y `2`.
+- `posiciones_barcos`: relaciona cada barco con sus casillas.
+- `barcos_hundidos`: guarda los barcos que ya han sido hundidos.
+
+### Colocación de barcos
+
+`colocar_barco()` comprueba si el barco existe, si ya está colocado, si las
+coordenadas son válidas y si todas sus casillas están libres.
+
+Acepta estas orientaciones:
+
+- `N`: norte;
+- `S`: sur;
+- `E`: este;
+- `O`: oeste.
+
+Devuelve `True` si consigue colocarlo y `False` si no es posible.
+
+`colocar_barcos_aleatorios()` coloca todos los barcos eligiendo posición y
+orientación al azar. Si no encuentra sitio, vuelve a probar.
+
+### Disparos
+
+`recibir_disparo()` valida las coordenadas y evita disparos repetidos:
+
+- devuelve `"agua"` si no alcanza ningún barco;
+- devuelve `"tocado"` si alcanza una casilla de barco;
+- devuelve `False` si el disparo no es válido.
+
+`comprobar_hundimiento()` revisa si todas las casillas de un barco han sido
+alcanzadas. Entonces añade el barco a `barcos_hundidos`.
+
+`comprobar_fin_partida()` devuelve `True` cuando todos los barcos están
+colocados y han sido completamente hundidos.
+
+### Mostrar el tablero
+
+`mostrar()` dibuja las casillas en la consola. Las columnas se identifican con
+letras y las filas con números.
+
+Con `ocultar_barcos=True`, los barcos sin tocar no se muestran. Así el jugador
+puede ver el tablero enemigo sin conocer sus posiciones.
+
