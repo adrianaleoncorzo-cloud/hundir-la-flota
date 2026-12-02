@@ -27,7 +27,14 @@ Niveles: **0** sin IA · **1** consulta puntual, el código es nuestro ·
 
 ## Registro de prompts
 
-### `PRESENTACION.pptx`. Prompt 1 
+### Módulo `PRESENTACIÓN.pptx` · Prompt 1 — Presentación del proyecto
+
+- **Objetivo:** Crear un prompt para elaborar una presentación de 10 diapositivas sobre el proyecto Hundir la Flota.
+- **Prompt:** «Crea una presentación sencilla y visual que explique el código, los archivos del proyecto, el uso de IA y los aprendizajes de cada participante. Organízala en exactamente 10 diapositivas. Cada diapositiva debe tener un título claro, contenido breve y una estructura visual fácil de seguir».
+- **Respuesta relevante:** se creó un prompt con la información y la estructura de las 10 diapositivas.
+- **Cambios:** se organizó el contenido, se corrigió la redacción y se añadieron las experiencias de los tres participantes.
+- **Comprobación:** se comprobó que se incluyeran todos los archivos del proyecto y que la presentación tuviera exactamente 10 diapositivas.
+- **Decisión propia:** se decidió dar importancia tanto a la parte técnica como al trabajo en equipo y a lo aprendido por cada integrante.
 
 
 ### Módulo `README.md` · Prompt 1 — Organización de la documentación
