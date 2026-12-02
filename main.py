@@ -7,7 +7,6 @@ def jugar_consola():
     tablero_jugador = Tablero("Jugador", TAMANO_TABLERO, barcos)
     tablero_maquina = Tablero("Maquina", TAMANO_TABLERO, barcos)
 
-    # Colocamos los barcos antes de empezar para que haya barcos que hundir.
     tablero_jugador.colocar_barcos_aleatorios()
     tablero_maquina.colocar_barcos_aleatorios()
 
@@ -16,7 +15,6 @@ def jugar_consola():
 
     mostrar_instrucciones()
 
-    # La partida sigue hasta que se hundan todos los barcos de alguien.
     while not partida_terminada:
         print("\n" + "-" * 30)
         print("Tablero del jugador")
@@ -38,7 +36,6 @@ def jugar_consola():
                 partida_terminada = True
                 break
 
-            # Si fue agua, el turno termina; si acertamos, podemos disparar otra vez.
             if resultado == "agua":
                 break
 
@@ -47,8 +44,8 @@ def jugar_consola():
 
         print("\nTurno de la maquina:")
         while True:
-            fila_m, col_m = elegir_disparo_maquina(disparos_maquina)
-            resultado = tablero_jugador.recibir_disparo(fila_m, col_m)
+            fila_maquina, columna_maquina = elegir_disparo_maquina(disparos_maquina)
+            resultado = tablero_jugador.recibir_disparo(fila_maquina, columna_maquina)
 
             if resultado is False:
                 continue
@@ -58,7 +55,6 @@ def jugar_consola():
                 partida_terminada = True
                 break
 
-            # La maquina tambien sigue disparando si ha tocado un barco.
             if resultado == "agua":
                 break
 
@@ -70,7 +66,6 @@ def main():
         respuesta = input("Escribe s para la interfaz o n para la consola: ").strip().lower()
 
     if respuesta in ("s", "si", "sí"):
-        # La interfaz solo se importa si se elige, para dejar la consola independiente.
         from interfaz import abrir_interfaz
 
         abrir_interfaz()
